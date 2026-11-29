@@ -1027,7 +1027,17 @@
     "type_freelancer_approved_title": "Application Approved",
     "type_freelancer_approved_desc": "Congratulations! Your Freelancer profile has been approved. You can now start creating services.",
     "type_freelancer_rejected_title": "Application Declined",
-    "type_freelancer_rejected_desc": "Your Freelancer application was not approved. Reason: {{reason}}"
+    "type_freelancer_rejected_desc": "Your Freelancer application was not approved. Reason: {{reason}}",
+    "defaultTitle": "Notification",
+    "defaultDesc": "You have a new update.",
+    "type_order_accepted_title": "Order Accepted",
+    "type_order_accepted_desc": "{{actorName}} accepted your order {{orderCode}}.",
+    "type_order_rejected_title": "Order Declined",
+    "type_order_rejected_desc": "{{actorName}} declined your order {{orderCode}}.",
+    "type_order_completed_title": "Order Completed",
+    "type_order_completed_desc": "Order {{orderCode}} has been completed.",
+    "type_project_completed_title": "Project Completed",
+    "type_project_completed_desc": "Project {{projectTitle}} has been completed."
   },
   "becomeFreelancer": {
     "pageTitle": "Become a Freelancer",

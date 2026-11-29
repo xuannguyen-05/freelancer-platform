@@ -120,12 +120,13 @@ export default function MainLayout() {
     const minutes = Math.floor(diff / (1000 * 60))
     const hours = Math.floor(diff / (1000 * 60 * 60))
     const days = Math.floor(diff / (1000 * 60 * 60 * 24))
+    const isVi = i18n.language?.startsWith('vi')
 
-    if (minutes < 1) return t('workspace.justNow', 'Vừa xong')
+    if (minutes < 1) return t('workspace.justNow', isVi ? 'Vừa xong' : 'Just now')
     if (minutes < 60) return `${minutes}m`
     if (hours < 24) return `${hours}h`
     if (days < 7) return `${days}d`
-    return new Date(dateStr).toLocaleDateString(i18n.language === 'vi' ? 'vi-VN' : 'en-US', {
+    return new Date(dateStr).toLocaleDateString(isVi ? 'vi-VN' : 'en-US', {
       day: '2-digit',
       month: '2-digit',
     })
@@ -134,10 +135,17 @@ export default function MainLayout() {
   const getNotificationDetails = (notif) => {
     const meta = notif.metadata || {}
     const type = notif.type
+    const isVi = i18n.language?.startsWith('vi')
 
-    const title = t(`notification.type_${type}_title`, 'Thông báo')
+    const fallbackTitle = isVi ? 'Thông báo' : 'Notification'
+    const fallbackDesc = isVi ? 'Bạn có một cập nhật mới.' : 'You have a new update.'
+
+    const title = t(`notification.type_${type}_title`, {
+      defaultValue: t('notification.defaultTitle', fallbackTitle),
+    })
     const message = t(`notification.type_${type}_desc`, {
-      actorName: meta.actorName || notif.sender?.name || (i18n.language === 'vi' ? 'Đối tác' : 'Partner'),
+      defaultValue: t('notification.defaultDesc', fallbackDesc),
+      actorName: meta.actorName || notif.sender?.name || (isVi ? 'Đối tác' : 'Partner'),
       gigTitle: meta.gigTitle || '',
       orderCode: meta.orderCode || '',
       projectTitle: meta.projectTitle || '',
@@ -153,14 +161,18 @@ export default function MainLayout() {
 
     switch (type) {
       case 'order_created':
-      case 'order_cancelled':
+      case 'order_accepted':
+      case 'order_completed':
         icon = ShoppingBag
-        iconClass =
-          type === 'order_created'
-            ? 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/50'
-            : 'text-rose-600 bg-rose-50 dark:bg-rose-950/50'
+        iconClass = 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/50'
+        break
+      case 'order_cancelled':
+      case 'order_rejected':
+        icon = ShoppingBag
+        iconClass = 'text-rose-600 bg-rose-50 dark:bg-rose-950/50'
         break
       case 'project_created':
+      case 'project_completed':
       case 'member_added':
       case 'member_removed':
         icon = FolderKanban

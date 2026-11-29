@@ -1026,7 +1026,17 @@
     "type_freelancer_approved_title": "Đơn đăng ký được duyệt",
     "type_freelancer_approved_desc": "Chúc mừng! Hồ sơ Freelancer của bạn đã được phê duyệt thành công. Bạn đã có thể bắt đầu tạo dịch vụ.",
     "type_freelancer_rejected_title": "Đơn đăng ký bị từ chối",
-    "type_freelancer_rejected_desc": "Đơn đăng ký Freelancer của bạn không được phê duyệt. Lý do: {{reason}}"
+    "type_freelancer_rejected_desc": "Đơn đăng ký Freelancer của bạn không được phê duyệt. Lý do: {{reason}}",
+    "defaultTitle": "Thông báo",
+    "defaultDesc": "Bạn có một cập nhật mới.",
+    "type_order_accepted_title": "Đơn hàng được tiếp nhận",
+    "type_order_accepted_desc": "{{actorName}} đã tiếp nhận đơn hàng {{orderCode}} của bạn.",
+    "type_order_rejected_title": "Đơn hàng bị từ chối",
+    "type_order_rejected_desc": "{{actorName}} đã từ chối đơn hàng {{orderCode}} của bạn.",
+    "type_order_completed_title": "Đơn hàng hoàn tất",
+    "type_order_completed_desc": "Đơn hàng {{orderCode}} đã hoàn tất.",
+    "type_project_completed_title": "Dự án hoàn tất",
+    "type_project_completed_desc": "Dự án {{projectTitle}} đã hoàn tất."
   },
   "becomeFreelancer": {
     "pageTitle": "Trở thành Freelancer",
