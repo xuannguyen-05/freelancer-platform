@@ -297,7 +297,9 @@
     "loadingCategories": "Đang tải danh mục...",
     "nextStep": "Tiếp theo",
     "prevStep": "Quay lại",
-    "removePackage": "Xóa gói"
+    "removePackage": "Xóa gói",
+    "requirementsLabel": "Yêu cầu công việc / Ghi chú cho Freelancer",
+    "requirementsPlaceholder": "Mô tả chi tiết mong muốn của bạn, link tài liệu hoặc yêu cầu cụ thể cho đơn hàng..."
   },
   "order": {
     "title": "Đơn hàng",
@@ -848,7 +850,8 @@
     "stepDelivered": "Giao sản phẩm",
     "expectedBy": "Dự kiến trước: {{date}}",
     "stepCompleted": "Hoàn thành",
-    "stepCancelled": "Đã hủy"
+    "stepCancelled": "Đã hủy",
+    "requirementsTitle": "Yêu cầu công việc đã gửi"
   },
   "workspace": {
     "title": "Không gian dự án",

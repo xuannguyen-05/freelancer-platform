@@ -528,6 +528,19 @@ export default function OrderDetailPage() {
             </div>
           </div>
 
+          {/* Job Requirements / Yêu cầu công việc đã gửi */}
+          {order.requirements && (
+            <div className="p-5 rounded-2xl border border-primary-100 dark:border-primary-900/50 bg-primary-50/30 dark:bg-primary-950/20 shadow-xs space-y-2">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary-700 dark:text-primary-300">
+                <FileText className="w-4 h-4 text-primary-600 dark:text-primary-400" />
+                <span>{t('orderDetail.requirementsTitle', 'Yêu cầu công việc đã gửi')}</span>
+              </div>
+              <p className="text-xs sm:text-sm text-foreground/90 whitespace-pre-wrap leading-relaxed">
+                {order.requirements}
+              </p>
+            </div>
+          )}
+
           {/* Compact Contract Summary Section */}
           {order.contract && (
             <div className="p-5 rounded-2xl border border-slate-200/80 dark:border-border bg-card shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">

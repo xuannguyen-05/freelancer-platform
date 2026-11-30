@@ -79,6 +79,12 @@ const orderSchema = new mongoose.Schema({
     min: 0
   },
 
+  requirements: {
+    type: String,
+    default: "",
+    trim: true
+  },
+
   status: {
     type: String,
     enum: ["pending", "accepted", "completed", "cancelled"],

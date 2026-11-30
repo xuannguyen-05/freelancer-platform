@@ -19,7 +19,7 @@ import {
   Layers,
   Edit2
 } from 'lucide-react'
-import { Avatar, Button, Dialog } from '../components/ui'
+import { Avatar, Button, Dialog, Textarea } from '../components/ui'
 import GigFormModal from '../components/gigs/GigFormModal'
 import toast from 'react-hot-toast'
 import { useAuthStore } from '../stores/authStore'
@@ -53,6 +53,7 @@ export default function GigDetailPage() {
   const [isOrdering, setIsOrdering] = useState(false)
   const [orderError, setOrderError] = useState(null)
   const [orderSuccess, setOrderSuccess] = useState(null)
+  const [requirements, setRequirements] = useState('')
 
   // Edit modal state
   const [isEditModalOpen, setIsEditModalOpen] = useState(false)
@@ -143,6 +144,7 @@ export default function GigDetailPage() {
     }
     setOrderError(null)
     setOrderSuccess(null)
+    setRequirements('')
     setIsOrderModalOpen(true)
   }
 
@@ -158,7 +160,8 @@ export default function GigDetailPage() {
 
     try {
       const res = await orderService.createOrder({
-        packageID: selectedPackage.packageID || selectedPackage._id
+        packageID: selectedPackage.packageID || selectedPackage._id,
+        requirements: requirements.trim()
       })
       setOrderSuccess(res.data || res)
     } catch (err) {
@@ -854,6 +857,7 @@ export default function GigDetailPage() {
             setIsOrderModalOpen(false)
             setOrderSuccess(null)
             setOrderError(null)
+            setRequirements('')
           }
         }}
         className="max-w-md p-6 rounded-3xl"
@@ -989,6 +993,23 @@ export default function GigDetailPage() {
                   {formatCurrency(totalAmount)}
                 </span>
               </div>
+            </div>
+
+            {/* Job Requirements / Gửi yêu cầu công việc */}
+            <div className="space-y-1.5 pt-1">
+              <label className="text-xs font-semibold text-foreground flex items-center justify-between">
+                <span>{t('gig.requirementsLabel', 'Yêu cầu công việc / Ghi chú cho Freelancer')}</span>
+                <span className="text-[11px] text-muted-foreground font-normal">({t('common.optional', 'Tùy chọn')})</span>
+              </label>
+              <Textarea
+                rows={3}
+                value={requirements}
+                onChange={(e) => setRequirements(e.target.value)}
+                placeholder={t('gig.requirementsPlaceholder', 'Mô tả chi tiết mong muốn của bạn, link tài liệu hoặc yêu cầu cụ thể cho đơn hàng...')}
+                className="text-xs resize-none"
+                maxLength={2500}
+                disabled={isOrdering}
+              />
             </div>
 
             {/* Secure Payment Notice */}

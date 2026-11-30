@@ -13,8 +13,9 @@ const createOrder = async(req, res) => {
         const userId = req.user.userID
 
         const packageId = req.body.packageID
+        const requirements = req.body.requirements || ""
 
-        const order = await createOrderService(packageId, userId)
+        const order = await createOrderService(packageId, userId, requirements)
 
         res.status(201).json({
             message: "Order created successfully",

@@ -33,6 +33,7 @@ const formatOrderSummary = (order) => {
     freelancer: order.freelancer,
     gig: order.gig,
     package: order.package,
+    requirements: order.requirements || "",
     project: order.project || null
   }
 }
@@ -77,6 +78,7 @@ const formatOrderDetail = (order) => {
           price: Number(packageData.price)
         }
       : null,
+    requirements: order.requirements || "",
     project: order.project || null,
     review: order.review || null
   }

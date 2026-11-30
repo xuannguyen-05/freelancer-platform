@@ -69,7 +69,7 @@ const enrichOrders = async (orders) => {
     })
 }
 
-const createOrderService = async(packageId, userId) => {
+const createOrderService = async(packageId, userId, requirements = "") => {
     if (!mongoose.Types.ObjectId.isValid(packageId)) {
         throw new AppError("Invalid package ID", 400)
     }
@@ -126,6 +126,7 @@ const createOrderService = async(packageId, userId) => {
             title: pkg.title,
             price: price
         },
+        requirements: typeof requirements === 'string' ? requirements.trim() : "",
         price,
         serviceFee,
         totalAmount,

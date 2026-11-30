@@ -297,7 +297,9 @@
     "loadingCategories": "Loading categories...",
     "nextStep": "Next",
     "prevStep": "Back",
-    "removePackage": "Remove package"
+    "removePackage": "Remove package",
+    "requirementsLabel": "Job Requirements / Notes for Freelancer",
+    "requirementsPlaceholder": "Describe your expectations, link to reference materials, or specific requirements for this order..."
   },
   "order": {
     "title": "Order",
@@ -849,7 +851,8 @@
     "stepDelivered": "Delivered",
     "expectedBy": "Expected by: {{date}}",
     "stepCompleted": "Completed",
-    "stepCancelled": "Cancelled"
+    "stepCancelled": "Cancelled",
+    "requirementsTitle": "Submitted Job Requirements"
   },
   "workspace": {
     "title": "Project Workspace",
